@@ -4015,12 +4015,12 @@ jsonfile@^6.0.1:
   optionalDependencies:
     graceful-fs "^4.1.6"
 
-keycloakify@10.0.0-rc.128:
-  version "10.0.0-rc.128"
-  resolved "https://registry.yarnpkg.com/keycloakify/-/keycloakify-10.0.0-rc.128.tgz#930dd5c969669709940df163b4b2def291a4a8ed"
-  integrity sha512-eNq4vOhMa2y/zC2VnihThIeuO4JUrPtLQgRg+FScCL+otwM/9Z4FmPbV4tg5be8xMbIIEqD6Wj6CZHwGQdrsVQ==
+keycloakify@11.16.7:
+  version "11.16.7"
+  resolved "https://registry.yarnpkg.com/keycloakify/-/keycloakify-11.16.7.tgz#b1dd905be7643231a0884f708737e6dab0577569"
+  integrity sha512-FUyVAHDb/Rm8i1q4qC1reArvDJpJGTpLrmogdiOtO5vrRuuvWeONhiMGmjKiGpG0XMAc8dtuBRnKnDUvd/edzg==
   dependencies:
-    tsafe "^1.6.6"
+    tsafe "^1.8.5"
 
 keyv@^4.5.3:
   version "4.5.4"
@@ -5491,10 +5491,10 @@ ts-dedent@^2.0.0, ts-dedent@^2.2.0:
   resolved "https://registry.yarnpkg.com/ts-dedent/-/ts-dedent-2.2.0.tgz#39e4bd297cd036292ae2394eb3412be63f563bb5"
   integrity sha512-q5W7tVM71e2xjHZTlgfTDoPF/SmqKG5hddq9SzR49CH2hayqRKJtQ4mtRlSxKaJlR/+9rEM+mnBHf7I2/BQcpQ==
 
-tsafe@^1.6.6:
-  version "1.7.2"
-  resolved "https://registry.yarnpkg.com/tsafe/-/tsafe-1.7.2.tgz#0f63d414876287ad01b135f832722f93e22da374"
-  integrity sha512-dAPfQLhCfCRre5qs+Z5Q2a7s2CV7RxffZUmvj7puGaePYjECzWREJFd3w4XSFe/T5tbxgowfItA/JSSZ6Ma3dA==
+tsafe@^1.8.5:
+  version "1.8.12"
+  resolved "https://registry.yarnpkg.com/tsafe/-/tsafe-1.8.12.tgz#68a410b4b7687ef497b1c85904b1215532335c3e"
+  integrity sha512-nFRqW0ttu/2o6XTXsHiVZWJBCOaxhVqZLg7dgs3coZNsCMPXPfwz+zPHAQA+70fNnVJLAPg1EgGIqK9Q84tvAw==
 
 tsconfig-paths@^4.2.0:
   version "4.2.0"
