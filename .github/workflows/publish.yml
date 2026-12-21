@@ -25,7 +25,10 @@ jobs:
         run: mkdir -p ./dist_keycloak
 
       - name: Copy JAR file from Docker image
-        run: docker run --rm -v ${{ github.workspace }}/dist_keycloak:/dist temp-image:latest cp ./dist_keycloak/keycloak-theme-for-kc-22-and-above.jar /dist/keycloak-theme-for-kc-22-and-above.jar
+        # ponytail: 22-to-25 jar keeps its old asset name so deployments pulling releases/latest keep working
+        run: |
+          docker run --rm -v ${{ github.workspace }}/dist_keycloak:/dist temp-image:latest cp ./dist_keycloak/keycloak-theme-for-kc-22-to-25.jar /dist/keycloak-theme-for-kc-22-and-above.jar
+          docker run --rm -v ${{ github.workspace }}/dist_keycloak:/dist temp-image:latest cp ./dist_keycloak/keycloak-theme-for-kc-all-other-versions.jar /dist/keycloak-theme-for-kc-all-other-versions.jar
 
       - name: List files in dist_keycloak
         run: ls -l ./dist_keycloak
@@ -34,14 +37,16 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dist_keycloak-artifacts
-          path: ./dist_keycloak/keycloak-theme-for-kc-22-and-above.jar
-          if-no-files-found: warn
+          path: ./dist_keycloak/*.jar
+          if-no-files-found: error
 
       - name: Set Release Tag
+        if: github.event_name == 'push'
         id: set_tag
         run: echo "RELEASE_TAG=release-$(date +%Y%m%d%H%M%S)" >> $GITHUB_ENV
 
       - name: Create GitHub Release
+        if: github.event_name == 'push'
         id: create_release
         uses: actions/create-release@v1
         env:
@@ -53,6 +58,7 @@ jobs:
           prerelease: false
 
       - name: Upload Release Asset
+        if: github.event_name == 'push'
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -62,7 +68,19 @@ jobs:
           asset_name: keycloak-theme-for-kc-22-and-above.jar
           asset_content_type: application/java-archive
 
+      - name: Upload Release Asset (KC 26+)
+        if: github.event_name == 'push'
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./dist_keycloak/keycloak-theme-for-kc-all-other-versions.jar
+          asset_name: keycloak-theme-for-kc-all-other-versions.jar
+          asset_content_type: application/java-archive
+
       - name: Add git note
+        if: github.event_name == 'push'
         run: |
           git config --global user.email "actions@github.com"
           git config --global user.name "GitHub Action"

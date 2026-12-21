@@ -1,5 +1,5 @@
 # Use the official Maven image as the base image
-FROM maven:3.8.4-openjdk-11
+FROM maven:3.9-eclipse-temurin-21
 
 WORKDIR /keycloakify-starter
 
